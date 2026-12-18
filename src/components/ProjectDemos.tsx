@@ -126,3 +126,17 @@ export function SmartType() {
     </div>
   );
 }
+
+export function CodeSnap() {
+  const [dark, setDark] = useState(true);
+  return (
+    <div className="demo-window snap" data-dark={dark}>
+      <TrafficLights />
+      <pre><code><b>def</b> <em>greet</em>(name):{"\n    "}<b>return</b> <span>{'f"Привет, {name}!"'}</span>{"\n\n"}<em>greet</em>(<span>"DjangoLabs"</span>)</code></pre>
+      <div role="group" aria-label="Тема скриншота">
+        <button aria-pressed={dark} onClick={() => setDark(true)}>Тёмная</button>
+        <button aria-pressed={!dark} onClick={() => setDark(false)}>Светлая</button>
+      </div>
+    </div>
+  );
+}

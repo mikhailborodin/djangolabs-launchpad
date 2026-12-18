@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { Dicto, CalendLab, TidyBar, Disk, PrivacyBlur, SmartType } from "./ProjectDemos";
+import { Dicto, CalendLab, TidyBar, Disk, PrivacyBlur, SmartType, CodeSnap } from "./ProjectDemos";
 
 const products = [
   { name: "Dicto", label: "Голосовой ввод", demo: Dicto, url: "https://dicto.me/" },
@@ -9,6 +9,7 @@ const products = [
   { name: "Disk Intelligence", label: "Очистка диска", demo: Disk, url: "https://disk.djangolabs.ru/" },
   { name: "PrivacyBlur", label: "Защита данных", demo: PrivacyBlur, url: "https://privacyblur.co/" },
   { name: "SmartType", label: "Смена раскладки", demo: SmartType, url: "https://smarttype.djangolabs.ru/" },
+  { name: "CodeSnap", label: "Скриншоты кода", demo: CodeSnap, url: "https://codeimg.djangolabs.ru/" },
 ];
 
 export default function ProductsSection() {

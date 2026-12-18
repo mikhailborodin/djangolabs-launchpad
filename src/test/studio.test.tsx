@@ -7,7 +7,7 @@ it("cycles through the portfolio and links to each selected product site", () =>
   const previous = screen.getByRole("button", { name: "Предыдущий проект" });
   const next = screen.getByRole("button", { name: "Следующий проект" });
   fireEvent.click(previous);
-  expect(screen.getByRole("group", { name: "Демонстрация SmartType" })).toBeVisible();
+  expect(screen.getByRole("group", { name: "Демонстрация CodeSnap" })).toBeVisible();
   for (const [name, host] of [
     ["Dicto", "dicto.me"],
     ["CalendLab", "calendlab.ru"],
@@ -15,6 +15,7 @@ it("cycles through the portfolio and links to each selected product site", () =>
     ["Disk Intelligence", "disk.djangolabs.ru"],
     ["PrivacyBlur", "privacyblur.co"],
     ["SmartType", "smarttype.djangolabs.ru"],
+    ["CodeSnap", "codeimg.djangolabs.ru"],
   ]) {
     fireEvent.click(next);
     expect(screen.getByRole("group", { name: "Демонстрация " + name })).toBeVisible();
@@ -30,4 +31,12 @@ it("opens the contact form from the hero", () => {
   expect(within(screen.getByRole("dialog")).getByTitle("Обсуждение веб-проекта")).toHaveAttribute(
     "src", expect.stringContaining("https://tally.so/embed/Me5goA"),
   );
+});
+
+it("switches the CodeSnap preview to the light theme", () => {
+  render(<Index />);
+  fireEvent.click(screen.getByRole("button", { name: /CodeSnap/ }));
+  const preview = screen.getByRole("group", { name: "Демонстрация CodeSnap" });
+  fireEvent.click(within(preview).getByRole("button", { name: "Светлая" }));
+  expect(preview.querySelector(".snap")).toHaveAttribute("data-dark", "false");
 });

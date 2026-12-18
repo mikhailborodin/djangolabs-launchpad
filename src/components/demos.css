@@ -105,3 +105,16 @@
 .type-demo button { display: grid; place-items: center; width: 15cqw; height: 15cqw; border-radius: 3cqw; background: #efe8ff; border: 1px solid #ab96c5; box-shadow: inset 0 -2cqw #0001, 0 2cqw 2cqw #45375336; }
 .type-demo button[aria-pressed=true] { background: #ffddc7; color: #ac3b0a; }
 .type-demo i { width: 4cqw; height: 4cqw; border-radius: 50%; background: var(--orange); box-shadow: 0 0 4cqw var(--orange); }
+
+.demo .snap { overflow: hidden; background: #fcf9ff; color: #292039; }
+.snap pre { padding: 6cqw 4cqw; font-size: 4.35cqw; line-height: 1.65; letter-spacing: -.04em; }
+.snap b { color: #9230ac; }
+.snap em { color: #1659bf; font-style: normal; }
+.snap span { color: #087054; }
+.demo .snap[data-dark=true] { background: #191625; color: #f7f2ff; }
+.snap[data-dark=true] b { color: #eaa4ff; }
+.snap[data-dark=true] em { color: #8fcaff; }
+.snap[data-dark=true] span { color: #93e5bc; }
+.snap [role=group] { display: flex; padding: 2cqw; background: #937bac22; }
+.snap button { flex: 1; padding: 2.7cqw; border-radius: 2.5cqw; }
+.snap button[aria-pressed=true] { background: #7653aa; color: white; }
