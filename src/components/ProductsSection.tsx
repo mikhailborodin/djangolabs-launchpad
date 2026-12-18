@@ -1,64 +1,58 @@
-import { motion } from "framer-motion";
-import { Calendar, FileText, Mic } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { Dicto, CalendLab, TidyBar, Disk, PrivacyBlur, SmartType } from "./ProjectDemos";
 
 const products = [
-  {
-    icon: Calendar,
-    name: "Calendlab",
-    desc: "Инфраструктура записи, которая просто работает — без лишних шагов и пропущенных встреч.",
-  },
-  {
-    icon: FileText,
-    name: "Formlab",
-    desc: "Собирайте данные, обратную связь и инсайты с помощью гибких онлайн-форм.",
-  },
-  {
-    icon: Mic,
-    name: "Vocaro",
-    desc: "Инструменты коммуникации, созданные для взаимодействия в реальном времени и ясности.",
-  },
+  { name: "Dicto", label: "Голосовой ввод", demo: Dicto, url: "https://dicto.me/" },
+  { name: "CalendLab", label: "Онлайн-запись", demo: CalendLab, url: "https://calendlab.ru/" },
+  { name: "TidyBar", label: "Строка меню Mac", demo: TidyBar, url: "https://tidybar.djangolabs.ru/" },
+  { name: "Disk Intelligence", label: "Очистка диска", demo: Disk, url: "https://disk.djangolabs.ru/" },
+  { name: "PrivacyBlur", label: "Защита данных", demo: PrivacyBlur, url: "https://privacyblur.co/" },
+  { name: "SmartType", label: "Смена раскладки", demo: SmartType, url: "https://smarttype.djangolabs.ru/" },
 ];
 
-const ProductsSection = () => (
-  <section id="products" className="py-24">
-    <div className="container space-y-16">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="max-w-2xl"
-      >
-        <h2 className="font-display text-3xl sm:text-4xl font-bold mb-4">Продукты, которые мы создаем</h2>
-        <p className="text-muted-foreground text-lg">Реальные продукты, уже работающие в продакшене. Вот что мы выпустили.</p>
-      </motion.div>
+export default function ProductsSection() {
+  const section = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
+  const { demo: Demo, name } = products[active];
+  const step = (delta: number) => setActive(current => (current + delta + products.length) % products.length);
 
-      <div className="grid md:grid-cols-3 gap-6">
-        {products.map((p, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.12 }}
-            className="card-elevated rounded-2xl p-8 border border-border/50 hover:border-primary/30 transition-colors group"
-          >
-            <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary/20 transition-colors">
-              <p.icon size={24} />
+  function select(index: number) {
+    setActive(index);
+    if (window.matchMedia("(max-width: 759px)").matches) {
+      section.current?.scrollIntoView({ block: "start" });
+    }
+  }
+
+  return (
+    <section ref={section} id="products" aria-label="Свои продукты">
+      <div className="products-bar">
+        <h2><span>01</span>Свои продукты</h2>
+        <div className="pager">
+          <span aria-live="polite">0{active + 1} / 0{products.length}<span className="sr-only"> {name}</span></span>
+          <button aria-label="Предыдущий проект" onClick={() => step(-1)}><ArrowLeft /></button>
+          <button aria-label="Следующий проект" onClick={() => step(1)}><ArrowRight /></button>
+        </div>
+      </div>
+      <div className="projects">
+        <div className="stage" role="group" aria-label={`Демонстрация ${name}`}>
+          <div className="demo" key={name}><Demo /></div>
+        </div>
+        <div className="project-list">
+          {products.map(({ name, label, url }, i) => (
+            <div className="project" key={name}>
+              <button aria-pressed={i === active} onClick={() => select(i)}>
+                <strong>{name}</strong><span>{label}</span>
+              </button>
+              {i === active && (
+                <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Открыть сайт ${name}`}>
+                  <ArrowUpRight />
+                </a>
+              )}
             </div>
-            <h3 className="font-display text-xl font-bold mb-3">{p.name}</h3>
-            <p className="text-muted-foreground leading-relaxed">{p.desc}</p>
-          </motion.div>
-        ))}
+          ))}
+        </div>
       </div>
-
-      <div className="text-center">
-        <Button variant="heroOutline" size="lg" asChild>
-          <a href="#book">Обсудить идею продукта</a>
-        </Button>
-      </div>
-    </div>
-  </section>
-);
-
-export default ProductsSection;
+    </section>
+  );
+}
