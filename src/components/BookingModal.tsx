@@ -1,71 +1,24 @@
-import { useEffect, useRef } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 interface BookingModalProps {
+  bookingUrl: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
-const BookingModal = ({ open, onOpenChange }: BookingModalProps) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const initialized = useRef(false);
-
-  useEffect(() => {
-    if (!open) {
-      initialized.current = false;
-      return;
-    }
-
-    // Load embed.js if not already loaded
-    const scriptId = "calendlab-embed-js";
-    if (!document.getElementById(scriptId)) {
-      const s = document.createElement("script");
-      s.id = scriptId;
-      s.async = true;
-      s.src = "https://calendlab.ru/embed.js";
-      s.setAttribute("data-base-url", "https://calendlab.ru");
-      document.body.appendChild(s);
-    }
-
-    // Wait a tick for the script to define CalendLabEmbed, then invoke
-    const timer = setTimeout(() => {
-      if (initialized.current) return;
-      initialized.current = true;
-
-      (window as any).CalendLabEmbed =
-        (window as any).CalendLabEmbed ||
-        function (...args: any[]) {
-          ((window as any).CalendLabEmbed.q =
-            (window as any).CalendLabEmbed.q || []).push(args);
-        };
-
-      (window as any).CalendLabEmbed("inline", {
-        selector: "#calendlab-scheduler",
-        slug: "meet-with-mikhail-borodin",
-        height: "820px",
-      });
-    }, 300);
-
-    return () => clearTimeout(timer);
-  }, [open]);
-
+export default function BookingModal({ bookingUrl, open, onOpenChange }: BookingModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-3xl w-[95vw] max-h-[90vh] overflow-y-auto p-0">
-        <DialogHeader className="p-6 pb-0">
-          <DialogTitle className="font-display text-xl">Записаться на звонок</DialogTitle>
-        </DialogHeader>
-        <div className="px-6 pb-6">
-          <div id="calendlab-scheduler" ref={containerRef} style={{ minHeight: 820 }} />
-        </div>
+      <DialogContent className="flex max-h-[94dvh] w-[96vw] max-w-2xl flex-col gap-2 overflow-hidden rounded-2xl border-none bg-white p-0 text-black"
+        aria-describedby={undefined}>
+        <DialogTitle className="pl-5 pr-10 pt-4 text-xl font-bold">Обсудить проект</DialogTitle>
+        <a className="mx-5 mb-1 self-start rounded-full bg-[#ff5300] px-4 py-2 text-sm font-semibold"
+          href={bookingUrl} target="_blank" rel="noopener noreferrer">Записаться на звонок · 25 минут ↗</a>
+        <iframe className="h-[min(64dvh,700px)] w-full" title="Обсуждение веб-проекта"
+          src="https://tally.so/embed/Me5goA?alignLeft=1&hideTitle=1&transparentBackground=1" />
+        <a className="px-5 pb-4 text-sm underline underline-offset-4" href="https://tally.so/r/Me5goA"
+          target="_blank" rel="noopener noreferrer">Открыть форму в новой вкладке ↗</a>
       </DialogContent>
     </Dialog>
   );
-};
-
-export default BookingModal;
+}

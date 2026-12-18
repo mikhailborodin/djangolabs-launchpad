@@ -1,0 +1,190 @@
+.macropad {
+  aspect-ratio: 1;
+  container-type: inline-size;
+  pointer-events: none;
+  perspective: 2200px;
+  color: white;
+}
+
+.pad-body, .pad-walls, .pad-knob, .pad-key, .pad-cap {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.pad-body {
+  width: 70%;
+  height: 74%;
+  top: 8%;
+  left: 15%;
+  transform: rotateX(calc(31deg + var(--tilt-x, 0deg))) rotateY(calc(-5deg + var(--tilt-y, 0deg))) rotateZ(-17deg);
+  transition: transform .34s cubic-bezier(.2,.72,.2,1);
+  --low: #1f1f22;
+  --high: #555558;
+}
+
+.pad-body::before {
+  content: '';
+  position: absolute;
+  inset: 1cqw;
+  transform: translateZ(-16.1cqw);
+  border-radius: 7cqw;
+  background: #171717;
+  box-shadow: 1cqw 2cqw 4cqw #0007, 4cqw 12cqw 8cqw #0005;
+}
+
+.pad-walls { left: 50%; top: 50%; }
+.pad-walls i {
+  position: absolute;
+  transform-origin: 50% 0;
+  --metal: color-mix(in srgb, var(--low), var(--high) var(--light));
+  background: linear-gradient(#ffffff25, transparent 8%, #0002 84%, #0007 97%, #000b), var(--metal);
+}
+.pad-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 7cqw;
+  background: linear-gradient(120deg, #444446, #242426 44%, #121213 68%, #323234);
+  box-shadow: inset 0 0 0 .25cqw #ffffff80, inset 0 .4cqw .9cqw #ffffff30;
+}
+.pad-face::before, .pad-cap > span:last-child::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='164' height='164'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.87' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.17' d='M0 0h164v164H0z'/%3E%3C/svg%3E");
+}
+.pad-face i {
+  position: absolute;
+  width: 4cqw;
+  height: 4cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle,#171718 38%,transparent 42%),conic-gradient(#8b8785,#efefef,#5a5855,#ccc,#57565c,#8b8785);
+  box-shadow: 0 0 0 .45cqw #111,0 .12cqw 0 .6cqw #ffffff40;
+}
+.pad-face i::before {
+  content: '';
+  position: absolute;
+  inset: 24%;
+  background: linear-gradient(40deg,#fff,#545251,#dddbd5);
+  clip-path: polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);
+}
+.pad-face i:nth-child(odd) { left: 3cqw; }
+.pad-face i:nth-child(even) { right: 3cqw; }
+.pad-face i:nth-child(-n+2) { top: 3cqw; }
+.pad-face i:nth-child(n+3) { bottom: 3cqw; }
+.pad-display {
+  position: absolute;
+  top: 10cqw;
+  left: 5cqw;
+  width: 36cqw;
+  height: 17cqw;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(120deg,#232325,#0d0d0e 65%);
+  border-radius: 3.2cqw;
+  color: #ff6200;
+  box-shadow: inset .2cqw .75cqw .9cqw #000b,0 0 0 .48cqw #090909,0 .2cqw 0 .65cqw #ffffff57;
+}
+.pad-display svg { width: 91%; filter: drop-shadow(0 0 .8cqw #ff4c0060); }
+.pad-display span {
+  display: none;
+  position: absolute;
+  right: 1.7cqw;
+  font: 650 4cqw ui-monospace, monospace;
+  letter-spacing: -.06em;
+}
+.pad-body:has(.pad-knob:is([data-turning], :focus-visible, :hover)) .pad-display span { display: block; }
+.pad-body:has(.pad-knob:is([data-turning], :focus-visible, :hover)) .pad-display svg {
+  transform: translateX(-6.2cqw) scaleX(.62);
+}
+.pad-knob {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+  transform: translateZ(7cqw);
+  left: 45cqw;
+  top: 9.5cqw;
+  width: 19cqw;
+  height: 19cqw;
+  --low: #363638;
+  --high: #ddd;
+}
+.studio .pad-knob:focus-visible { outline: .45cqw solid var(--orange); }
+.studio .pad-knob[data-turning] { cursor: grabbing; outline: none; }
+.pad-knob > * { pointer-events: none; }
+.pad-knob::before, .pad-key::before {
+  content: '';
+  position: absolute;
+  inset: -.4cqw;
+  border-radius: 50%;
+  transform: translateZ(-6.9cqw);
+  background: #050505;
+  box-shadow: .5cqw 1.3cqw 2.3cqw #000c, 0 0 0 .25cqw #555;
+}
+.pad-knob .pad-walls i { border-left: .15cqw solid #0008; }
+.pad-knob > div {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle,transparent 0 .12cqw,#ffffff27 .16cqw .21cqw),
+    conic-gradient(#8d8c8e,#fafafa 15%,#929196 29%,#666467 36%,#fff 51%,#858589 64%,#ccc 75%,#fff 89%,#8d8c8e);
+  box-shadow: inset 0 .3cqw .3cqw #fffd, inset 0 -.4cqw .4cqw #0006;
+}
+.pad-knob > div span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.pad-knob > div span::after {
+  content: '';
+  position: absolute;
+  left: 47%;
+  top: 4%;
+  width: 6%;
+  height: 31%;
+  border-radius: 1cqw;
+  background: var(--orange);
+  box-shadow: inset 0 .25cqw .2cqw #44190066;
+}
+.macropad .pad-key {
+  top: 36cqw;
+  width: 20cqw;
+  height: 26cqw;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 3.4cqw;
+}
+.pad-key::before { transform: translateZ(.2cqw); border-radius: inherit; }
+.pad-key.silver { left: 3cqw; --low: #706e70; --high: #d2cfd1; --face: #c0bec0; }
+.pad-key.graphite { left: 25cqw; --low: #49494c; --high: #b0afb2; --face: #908f92; }
+.pad-key.orange { left: 47cqw; --low: #ab2a00; --high: #ff6e00; --face: #ff5b00; --shine: #fff1; }
+.pad-cap { inset: 0; transform: translateZ(10cqw); border-radius: inherit; }
+.pad-cap > span:last-child {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(130deg,var(--shine, #fff4),transparent 47%,#0001),var(--face);
+  border-radius: inherit;
+  box-shadow: inset .35cqw .55cqw .45cqw #ffffffb0,inset -.32cqw -.38cqw .48cqw #0003,
+    inset .6cqw 1cqw 1.5cqw #fff4;
+}
+.pad-cap svg { width: 52%; height: auto; stroke-width: 2.2; filter: drop-shadow(0 .2cqw .14cqw #0002); }
+.orange .pad-cap svg { width: 65%; stroke-width: 3.4; }
+.pad-key:focus-visible .pad-cap > span:last-child { outline: .55cqw solid #3383ff; }
+.pad-key:is(:active, [data-down]) .pad-cap { transform: translateZ(3cqw); }
+@media (prefers-reduced-motion:no-preference) {
+  .pad-cap { transition: transform 170ms cubic-bezier(.2,.8,.32,1.35); }
+  .pad-key:is(:active, [data-down]) .pad-cap { transition: transform 65ms ease-out; }
+}
+@media (hover:hover) {
+  .pad-key:hover .pad-cap > span:last-child { filter: brightness(1.1); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .pad-body { transition: none; --tilt-x: 0deg; --tilt-y: 0deg; }
+}
